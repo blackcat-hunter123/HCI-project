@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Food Order</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🍽️ Online Food Order</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#deals">Deals</a>
+      <a href="#cart">Cart</a>
+
+      <span id="auth-links-container">
+        </span>
+
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h2 class="fade-in">Fresh Food Delivered to Your Door!</h2>
+    <p class="slide-up">Order your favorite meal in just a few clicks.</p>
+    <button class="pulse" onclick="scrollToMenu()">Order Now</button>
+  </section>
+
+  <section id="menu" class="menu">
+    <h2>🍗 Our Menu</h2>
+    <div class="menu-items">
+
+      <div class="item fade-in">
+        <img src="https://images.unsplash.com/photo-1606755962773-0c0a4b1f4d2b?w=500" alt="Beef Burger" />
+        <h3>Beef Burger</h3>
+        <p>Rs.1300</p>
+        <button onclick="addToCart('Beef Burger', 1300)">Add to Cart</button>
+      </div>
+
+      <div class="item fade-in">
+        <img src="https://images.unsplash.com/photo-1625944230943-86e8c6dbe8a1?w=500" alt="Chicken Patty" />
+        <h3>Chicken Patty</h3>
+        <p>Rs.900</p>
+        <button onclick="addToCart('Chicken Patty', 900)">Add to Cart</button>
+      </div>
+
+      <div class="item fade-in">
+        <img src="https://images.unsplash.com/photo-1617196039897-3cc2b0ad8b2d?w=500" alt="Biryani" />
+        <h3>Chicken Biryani</h3>
+        <p>Rs.1200</p>
+        <button onclick="addToCart('Chicken Biryani', 1200)">Add to Cart</button>
+      </div>
+
+      <div class="item fade-in">
+        <img src="https://images.unsplash.com/photo-1608219959303-9b44d1b7c2e7?w=500" alt="Shawarma" />
+        <h3>Chicken Shawarma</h3>
+        <p>Rs.700</p>
+        <button onclick="addToCart('Chicken Shawarma', 700)">Add to Cart</button>
+      </div>
+
+      <div class="item fade-in">
+        <img src="https://images.unsplash.com/photo-1610030469985-2ecb4ccba37e?w=500" alt="Chicken Tikka" />
+        <h3>Chicken Tikka</h3>
+        <p>Rs.900</p>
+        <button onclick="addToCart('Chicken Tikka', 900)">Add to Cart</button>
+      </div>
+
+      <div class="item fade-in">
+        <img src="https://images.unsplash.com/photo-1605478034081-4e9f6e6b3cf5?w=500" alt="Chicken Wings" />
+        <h3>Chicken Wings</h3>
+        <p>Rs.850</p>
+        <button onclick="addToCart('Chicken Wings', 850)">Add to Cart</button>
+      </div>
+      
+      <div class="item fade-in">
+        <img src="https://images.unsplash.com/photo-1594007184852-6d2c4786d396?w=500" alt="Veggie Pizza" />
+        <h3>Veggie Pizza (Small)</h3>
+        <p>Rs.1500</p>
+        <button onclick="addToCart('Veggie Pizza', 1500)">Add to Cart</button>
+      </div>
+      
+      <div class="item fade-in">
+        <img src="https://images.unsplash.com/photo-1585189332308-411dae5ce4e5?w=500" alt="Fries" />
+        <h3>Large Fries</h3>
+        <p>Rs.450</p>
+        <button onclick="addToCart('Large Fries', 450)">Add to Cart</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="deals" class="menu">
+    <h2>🎉 Special Deals</h2>
+    <div class="menu-items">
+      
+      <div class="item fade-in">
+        <img src="https://images.unsplash.com/photo-1605478034081-4e9f6e6b3cf5?w=500" alt="Zinger Combo" />
+        <h3>Zinger Combo</h3>
+        <p>1 Zinger Burger + Fries + Drink</p>
+        <p><strong>Rs.1500</strong></p>
+        <button onclick="addToCart('Zinger Combo', 1500)">Add to Cart</button>
+      </div>
+
+      <div class="item fade-in">
+        <img src="https://images.unsplash.com/photo-1617196039897-3cc2b0ad8b2d?w=500" alt="Biryani Deal" />
+        <h3>Biryani Deal (2 Persons)</h3>
+        <p>2 Chicken Biryani + 2 Drinks</p>
+        <p><strong>Rs.2200</strong></p>
+        <button onclick="addToCart('Biryani Deal', 2200)">Add to Cart</button>
+      </div>
+
+      <div class="item fade-in">
+        <img src="https://images.unsplash.com/photo-1579633842186-11f26e382d62?w=500" alt="Family Feast Deal" />
+        <h3>Family Feast Deal</h3>
+        <p>Large Pizza + 2 Shawarmas + 1.5L Drink</p>
+        <p><strong>Rs.3999</strong></p>
+        <button onclick="addToCart('Family Feast Deal', 3999)">Add to Cart</button>
+      </div>
+
+      <div class="item fade-in">
+        <img src="https://images.unsplash.com/photo-1565299624942-4386a48d8885?w=500" alt="Solo Burger Deal" />
+        <h3>Solo Burger Deal</h3>
+        <p>Beef Burger + Large Fries + Small Drink</p>
+        <p><strong>Rs.1750</strong></p>
+        <button onclick="addToCart('Solo Burger Deal', 1750)">Add to Cart</button>
+      </div>
+      
+    </div>
+  </section>
+
+  <section id="cart" class="cart">
+    <h2>🛒 Your Cart</h2>
+    <ul id="cart-items"></ul>
+    <p id="total">Total: Rs 0.00</p>
+    <button class="order-btn" onclick="placeOrder()">Place Order</button>
+  </section>
+
+  <div id="auth-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+
+      <div class="modal-switcher">
+        <button id="modal-login-tab" class="active" onclick="showForm('login')">Login</button>
+        <button id="modal-signup-tab" onclick="showForm('signup')">Sign Up</button>
+      </div>
+
+      <div id="login-form-container" class="form-container active">
+        <h2>🔐 Login</h2>
+        <form onsubmit="loginUser(event)">
+          <input type="text" id="login-username" placeholder="Username" required />
+          <input type="password" id="login-password" placeholder="Password" required />
+          <button type="submit">Login</button>
+        </form>
+      </div>
+
+      <div id="signup-form-container" class="form-container hidden">
+        <h2>📝 Sign Up</h2>
+        <form onsubmit="signupUser(event)">
+          <input type="text" id="signup-username" placeholder="Username" required />
+          <input type="password" id="signup-password" placeholder="Password (min 6 characters)" required />
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <footer id="contact">
+    <p>📞 Contact: foodorder@order.com | ☎ 0312-1234567</p>
+    <p>© 2025 Online Food Order | Made with ❤️</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
