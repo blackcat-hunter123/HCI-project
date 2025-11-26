@@ -1,5 +1,4 @@
 let cart = [];
-// Variable to track user login status
 let isLoggedIn = false;
 let currentUsername = null; 
 
@@ -16,7 +15,6 @@ function closeModal() {
   document.getElementById('auth-modal').style.display = 'none';
 }
 
-// Function to switch between Login and Signup forms inside the modal
 function showForm(formType) {
   const loginForm = document.getElementById('login-form-container');
   const signupForm = document.getElementById('signup-form-container');
@@ -28,7 +26,7 @@ function showForm(formType) {
     signupForm.classList.add('hidden');
     loginTab.classList.add('active');
     signupTab.classList.remove('active');
-  } else if (formType === 'signup') {
+  } else {
     loginForm.classList.add('hidden');
     signupForm.classList.remove('hidden');
     loginTab.classList.remove('active');
@@ -36,7 +34,6 @@ function showForm(formType) {
   }
 }
 
-// Close the modal if the user clicks anywhere outside of it
 window.onclick = function(event) {
   const modal = document.getElementById('auth-modal');
   if (event.target === modal) {
@@ -44,10 +41,9 @@ window.onclick = function(event) {
   }
 }
 
-// Handler for Login/Signup links to open the modal
 function handleAuthLinkClick(event, formType) {
-    event.preventDefault();
-    openModal(formType);
+  event.preventDefault();
+  openModal(formType);
 }
 
 // --------------------------
@@ -61,7 +57,6 @@ function addToCart(item, price) {
     return;
   }
   
-  // Find if the item is already in the cart to handle quantity
   const existingItem = cart.find(c => c.item === item);
   if (existingItem) {
     existingItem.quantity += 1;
@@ -70,6 +65,7 @@ function addToCart(item, price) {
   }
 
   updateCart();
+  showAddCartMessage(item);
 }
 
 function updateCart() {
@@ -117,10 +113,14 @@ function removeItem(index) {
   updateCart();
 }
 
+// --------------------------
+// PLACE ORDER WITH OK & CANCEL
+// --------------------------
+
 function placeOrder() {
   if (!isLoggedIn) {
     alert("You must be logged in to place an order.");
-    openModal('login'); // Require login
+    openModal('login');
     return;
   }
 
@@ -128,20 +128,75 @@ function placeOrder() {
     alert("Your cart is empty!");
     return;
   }
-  
-  // Simulating an order submission
-  alert(`Thank you, ${currentUsername}! Your order of Rs ${document.getElementById('total').textContent.replace('Total: Rs ', '')} has been placed 🍴`);
-  
-  // Clear cart and reset
-  cart = [];
-  updateCart();
-  window.location.hash = "#home";
-}
 
-function scrollToMenu() {
-  document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
-}
+  let totalAmount = 0;
+  let billHTML = "<h3>🧾 Your Bill</h3><ul style='text-align:left; padding-left:20px;'>";
 
+  cart.forEach(c => {
+    const itemTotal = c.price * c.quantity;
+    totalAmount += itemTotal;
+    billHTML += `<li>${c.item} x ${c.quantity} = Rs ${itemTotal.toFixed(2)}</li>`;
+  });
+
+  billHTML += `</ul><p style='font-weight:600;'>Total: Rs ${totalAmount.toFixed(2)}</p>`;
+  billHTML += `
+    <div style="margin-top:15px;">
+      <button id='confirm-order-btn' style='padding:10px 20px; cursor:pointer; margin-right:10px;'>OK</button>
+      <button id='cancel-order-btn' style='padding:10px 20px; cursor:pointer;'>Cancel</button>
+    </div>
+  `;
+
+  // Create popup div
+  let popup = document.createElement("div");
+  popup.style.position = "fixed";
+  popup.style.top = "40%";
+  popup.style.left = "50%";
+  popup.style.transform = "translate(-50%, -50%)";
+  popup.style.background = "white";
+  popup.style.color = "black";
+  popup.style.padding = "30px 50px";
+  popup.style.border = "2px solid black";
+  popup.style.borderRadius = "15px";
+  popup.style.zIndex = 10000;
+  popup.style.textAlign = "center";
+  popup.style.fontWeight = "600";
+  popup.style.fontSize = "18px";
+  popup.innerHTML = billHTML;
+
+  document.body.appendChild(popup);
+
+  document.getElementById("confirm-order-btn").onclick = function() {
+    // Save order in user history
+    let history = JSON.parse(localStorage.getItem(currentUsername + "_history") || "[]");
+    history.push({
+      date: new Date().toLocaleString(),
+      items: [...cart],
+      total: totalAmount
+    });
+    localStorage.setItem(currentUsername + "_history", JSON.stringify(history));
+
+    // Save order globally for admin panel
+    const allOrders = JSON.parse(localStorage.getItem("allOrders") || "[]");
+    allOrders.push({
+      username: currentUsername,
+      items: [...cart],
+      total: totalAmount,
+      date: new Date().toLocaleString(),
+      status: "Pending"
+    });
+    localStorage.setItem("allOrders", JSON.stringify(allOrders));
+
+    alert(`Thank you, ${currentUsername}! Your order has been placed 🍴`);
+    cart = [];
+    updateCart();
+    popup.remove();
+    window.location.hash = "#home";
+  };
+
+  document.getElementById("cancel-order-btn").onclick = function() {
+    popup.remove(); // Simply close popup, do not save
+  };
+}
 
 // --------------------------
 // LOGIN & SIGNUP SYSTEM
@@ -152,23 +207,15 @@ function signupUser(event) {
   const username = document.getElementById("signup-username").value.trim();
   const password = document.getElementById("signup-password").value;
 
-  // Basic client-side validation
-  if (username.length < 3) {
-    alert("Username must be at least 3 characters long.");
-    return;
-  }
-  if (password.length < 6) {
-    alert("Password must be at least 6 characters long.");
-    return;
-  }
+  if (username.length < 3) { alert("Username must be at least 3 characters long."); return; }
+  if (password.length < 6) { alert("Password must be at least 6 characters long."); return; }
 
   if (localStorage.getItem(username)) {
     alert("Username already exists!");
   } else {
-    // NOTE: localStorage is used for simple demo purposes only!
     localStorage.setItem(username, password);
     alert("Signup successful! Please log in.");
-    showForm('login'); // Switch to login form after successful signup
+    showForm('login');
   }
 
   document.getElementById("signup-username").value = "";
@@ -183,16 +230,12 @@ function loginUser(event) {
   const storedPassword = localStorage.getItem(username);
 
   if (storedPassword && storedPassword === password) {
-    // Update login state on success
     isLoggedIn = true;
     currentUsername = username;
-
-    closeModal(); // Close the modal
+    closeModal();
     alert("Login successful! Welcome back, " + username + " 🍽️");
-    
     updateNavLinks(); 
     window.location.hash = "#home"; 
-
   } else {
     alert("Invalid username or password!");
   }
@@ -203,25 +246,22 @@ function loginUser(event) {
 function logoutUser() {
   isLoggedIn = false;
   currentUsername = null;
-  cart = []; // Clear cart on logout
+  cart = [];
   updateCart();
   updateNavLinks();
   alert("You have been logged out.");
   window.location.hash = "#home"; 
 }
 
-// Function to update navigation based on login status
 function updateNavLinks() {
   const authLinksContainer = document.getElementById("auth-links-container");
 
   if (isLoggedIn) {
-    // Show welcome message and logout
     authLinksContainer.innerHTML = `
       <span class="welcome-text">Hi, ${currentUsername}!</span>
       <a href="#" onclick="logoutUser()">Logout</a>
     `;
   } else {
-    // Show login and signup, linked to the new modal handler
     authLinksContainer.innerHTML = `
       <a id="nav-login" href="#" onclick="handleAuthLinkClick(event, 'login')">Login</a>
       <a id="nav-signup" href="#" onclick="handleAuthLinkClick(event, 'signup')">Sign Up</a>
@@ -229,5 +269,60 @@ function updateNavLinks() {
   }
 }
 
-// Initialize the navigation state on page load
 document.addEventListener('DOMContentLoaded', updateNavLinks);
+
+// --------------------------
+// POPUP MESSAGE FOR ADD TO CART
+// --------------------------
+
+function showAddCartMessage(item) {
+  let popup = document.createElement("div");
+  popup.style.position = "fixed";
+  popup.style.top = "40%";
+  popup.style.left = "50%";
+  popup.style.transform = "translate(-50%, -50%)";
+  popup.style.background = "white";
+  popup.style.color = "black";
+  popup.style.padding = "30px 50px";
+  popup.style.border = "2px solid black";
+  popup.style.borderRadius = "15px";
+  popup.style.zIndex = 10000;
+  popup.style.textAlign = "center";
+  popup.style.fontWeight = "600";
+  popup.style.fontSize = "18px";
+  popup.textContent = `${item} added successfully`;
+
+  document.body.appendChild(popup);
+
+  setTimeout(() => {
+    popup.remove();
+  }, 1500);
+}
+ function loadHistory() {
+    if (!isLoggedIn) {
+      alert("Please log in to view your history.");
+      openModal('login');
+      return;
+    }
+
+    const container = document.getElementById("history-container");
+    container.innerHTML = "";
+    const history = JSON.parse(localStorage.getItem(currentUsername + "_history") || "[]");
+
+    if (history.length === 0) {
+      container.innerHTML = "<p id='history-empty'>No history yet.</p>";
+      return;
+    }
+
+    history.forEach((order, index) => {
+      const div = document.createElement("div");
+      div.className = "history-order";
+      div.innerHTML = `
+        <strong>Date:</strong> ${order.date} <br>
+        <strong>Items:</strong> ${order.items.map(i => i.item + " x " + i.quantity).join(", ")} <br>
+        <strong>Total:</strong> Rs ${order.total.toFixed(2)} <br>
+        <hr>
+      `;
+      container.appendChild(div);
+    });
+  }

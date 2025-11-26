@@ -5,21 +5,154 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Online Food Order</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Fixed Navigation Bar Styles */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: #ff6347;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    header h1 {
+      margin: 0;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 1;
+      justify-content: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Auth Buttons Container */
+    #auth-links-container {
+      display: flex;
+      gap: 0.8rem;
+      margin-left: auto;
+    }
+
+    .auth-btn {
+      padding: 0.6rem 1.5rem;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .login-btn {
+      background: white;
+      color: #ff6347;
+      border: 2px solid white;
+    }
+
+    .login-btn:hover {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .signup-btn {
+      background: white;
+      color: #ff6347;
+    }
+
+    .signup-btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-2px);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: white;
+      font-weight: 600;
+    }
+
+    .logout-btn {
+      padding: 0.6rem 1.5rem;
+      background: white;
+      color: #ff6347;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-2px);
+    }
+
+    /* Add padding to body to prevent content from being hidden under fixed header */
+    body {
+      padding-top: 80px;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        padding: 1rem;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 0.5rem 0;
+      }
+
+      #auth-links-container {
+        margin-left: 0;
+        margin-top: 0.5rem;
+      }
+
+      body {
+        padding-top: 150px;
+      }
+    }
+  </style>
 </head>
 <body>
   <header>
-    <h1>🍽️ Online Food Order</h1>
+    <h1>🍕 FoodKite</h1>
     <nav>
       <a href="#home">Home</a>
       <a href="#menu">Menu</a>
       <a href="#deals">Deals</a>
       <a href="#cart">Cart</a>
-
-      <span id="auth-links-container">
-        </span>
-
-      <a href="#contact">Contact</a>
+      <a href="#contact">Contact</a> 
+      <a href="#history">History</a>
     </nav>
+    <span id="auth-links-container">
+      <button class="auth-btn login-btn" onclick="openAuthModal('login')">Login</button>
+      <button class="auth-btn signup-btn" onclick="openAuthModal('signup')">Sign Up</button>
+    </span>
   </header>
 
   <section id="home" class="hero">
@@ -33,56 +166,56 @@
     <div class="menu-items">
 
       <div class="item fade-in">
-        <img src="https://images.unsplash.com/photo-1606755962773-0c0a4b1f4d2b?w=500" alt="Beef Burger" />
+        <img src="Beef Burger.jpg" />
         <h3>Beef Burger</h3>
         <p>Rs.1300</p>
         <button onclick="addToCart('Beef Burger', 1300)">Add to Cart</button>
       </div>
 
       <div class="item fade-in">
-        <img src="https://images.unsplash.com/photo-1625944230943-86e8c6dbe8a1?w=500" alt="Chicken Patty" />
+        <img src="Chicken Patty.jpg" />
         <h3>Chicken Patty</h3>
         <p>Rs.900</p>
         <button onclick="addToCart('Chicken Patty', 900)">Add to Cart</button>
       </div>
 
       <div class="item fade-in">
-        <img src="https://images.unsplash.com/photo-1617196039897-3cc2b0ad8b2d?w=500" alt="Biryani" />
+        <img src="Chicken Biryani.jpg" />
         <h3>Chicken Biryani</h3>
         <p>Rs.1200</p>
         <button onclick="addToCart('Chicken Biryani', 1200)">Add to Cart</button>
       </div>
 
       <div class="item fade-in">
-        <img src="https://images.unsplash.com/photo-1608219959303-9b44d1b7c2e7?w=500" alt="Shawarma" />
+        <img src="chicken shawarma.jpg" />
         <h3>Chicken Shawarma</h3>
         <p>Rs.700</p>
         <button onclick="addToCart('Chicken Shawarma', 700)">Add to Cart</button>
       </div>
 
       <div class="item fade-in">
-        <img src="https://images.unsplash.com/photo-1610030469985-2ecb4ccba37e?w=500" alt="Chicken Tikka" />
+        <img src="Chicken Tikka.jpg" />
         <h3>Chicken Tikka</h3>
         <p>Rs.900</p>
         <button onclick="addToCart('Chicken Tikka', 900)">Add to Cart</button>
       </div>
 
       <div class="item fade-in">
-        <img src="https://images.unsplash.com/photo-1605478034081-4e9f6e6b3cf5?w=500" alt="Chicken Wings" />
+        <img src="Chicken Wings.jpg" />
         <h3>Chicken Wings</h3>
         <p>Rs.850</p>
         <button onclick="addToCart('Chicken Wings', 850)">Add to Cart</button>
       </div>
       
       <div class="item fade-in">
-        <img src="https://images.unsplash.com/photo-1594007184852-6d2c4786d396?w=500" alt="Veggie Pizza" />
+        <img src="Veggie Pizza.jpg" />
         <h3>Veggie Pizza (Small)</h3>
         <p>Rs.1500</p>
         <button onclick="addToCart('Veggie Pizza', 1500)">Add to Cart</button>
       </div>
       
       <div class="item fade-in">
-        <img src="https://images.unsplash.com/photo-1585189332308-411dae5ce4e5?w=500" alt="Fries" />
+        <img src="Large Fries.jpg" />
         <h3>Large Fries</h3>
         <p>Rs.450</p>
         <button onclick="addToCart('Large Fries', 450)">Add to Cart</button>
@@ -96,7 +229,7 @@
     <div class="menu-items">
       
       <div class="item fade-in">
-        <img src="https://images.unsplash.com/photo-1605478034081-4e9f6e6b3cf5?w=500" alt="Zinger Combo" />
+        <img src="Zinger Combo.jpg" />
         <h3>Zinger Combo</h3>
         <p>1 Zinger Burger + Fries + Drink</p>
         <p><strong>Rs.1500</strong></p>
@@ -104,7 +237,7 @@
       </div>
 
       <div class="item fade-in">
-        <img src="https://images.unsplash.com/photo-1617196039897-3cc2b0ad8b2d?w=500" alt="Biryani Deal" />
+        <img src="Biryani Deal.jpg" />
         <h3>Biryani Deal (2 Persons)</h3>
         <p>2 Chicken Biryani + 2 Drinks</p>
         <p><strong>Rs.2200</strong></p>
@@ -112,19 +245,19 @@
       </div>
 
       <div class="item fade-in">
-        <img src="https://images.unsplash.com/photo-1579633842186-11f26e382d62?w=500" alt="Family Feast Deal" />
+        <img src="Family Feast Deal.jpg" />
         <h3>Family Feast Deal</h3>
-        <p>Large Pizza + 2 Shawarmas + 1.5L Drink</p>
+        <p>Large 3 Burger + 3 Chicken patties + 1.5L Drink</p>
         <p><strong>Rs.3999</strong></p>
         <button onclick="addToCart('Family Feast Deal', 3999)">Add to Cart</button>
       </div>
 
       <div class="item fade-in">
-        <img src="https://images.unsplash.com/photo-1565299624942-4386a48d8885?w=500" alt="Solo Burger Deal" />
+        <img src="Solo Burger Deal.jpg" />
         <h3>Solo Burger Deal</h3>
-        <p>Beef Burger + Large Fries + Small Drink</p>
-        <p><strong>Rs.1750</strong></p>
-        <button onclick="addToCart('Solo Burger Deal', 1750)">Add to Cart</button>
+        <p>Beef Burger </p>
+        <p><strong>Rs.549</strong></p>
+        <button onclick="addToCart('Solo Burger Deal', 549)">Add to Cart</button>
       </div>
       
     </div>
@@ -136,6 +269,14 @@
     <p id="total">Total: Rs 0.00</p>
     <button class="order-btn" onclick="placeOrder()">Place Order</button>
   </section>
+<section id="history" class="history">
+  <h2>⏰ Order History</h2>
+  <div id="history-container">
+    <p id="history-empty">No history yet.</p>
+  </div>
+  <button onclick="loadHistory()">Refresh History</button>
+</section>
+
 
   <div id="auth-modal" class="modal">
     <div class="modal-content">
@@ -172,5 +313,47 @@
   </footer>
 
   <script src="script.js"></script>
+  <script>
+    // Function to open auth modal
+    function openAuthModal(type) {
+      const modal = document.getElementById('auth-modal');
+      if (modal) {
+        modal.style.display = 'block';
+        showForm(type);
+      }
+    }
+
+    // Update auth UI when user logs in/out
+    function updateAuthUI() {
+      const authContainer = document.getElementById('auth-links-container');
+      const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+      
+      if (currentUser) {
+        authContainer.innerHTML = `
+          <div class="user-info">
+            <span>👤 ${currentUser.username}</span>
+            <button class="logout-btn" onclick="logoutUser()">Logout</button>
+          </div>
+        `;
+      } else {
+        authContainer.innerHTML = `
+          <button class="auth-btn login-btn" onclick="openAuthModal('login')">Login</button>
+          <button class="auth-btn signup-btn" onclick="openAuthModal('signup')">Sign Up</button>
+        `;
+      }
+    }
+
+    // Logout function
+    function logoutUser() {
+      localStorage.removeItem('currentUser');
+      updateAuthUI();
+      alert('Logged out successfully!');
+    }
+
+    // Check if user is already logged in on page load
+    window.addEventListener('load', function() {
+      updateAuthUI();
+    });
+  </script>
 </body>
 </html>

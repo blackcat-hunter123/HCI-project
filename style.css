@@ -1,310 +1,421 @@
-/* GENERAL STYLES */
-body {
-  font-family: "Poppins", sans-serif;
-  margin: 0;
-  background: #fff8f0;
-  color: #333;
-  scroll-behavior: smooth;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Food Order</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ================= GENERAL STYLES ================= */
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: blue;
+      color: #333;
+      scroll-behavior: smooth;
+      padding-top: 80px; /* Prevent content hidden under fixed header */
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #ff6600, #ff8533);
+      color: white;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 1;
+      justify-content: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 500;
+      transition: color 0.3s ease, background 0.3s;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+    }
+
+    nav a:hover { background: rgba(255, 255, 255, 0.2); color: #ffe0b3; }
+
+    .welcome-text {
+      color: #ffe0b3;
+      margin: 0 10px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border: 1px solid #ffe0b3;
+      border-radius: 5px;
+      display: inline-block;
+    }
+
+    #auth-links-container { display: flex; gap: 0.8rem; margin-left: auto; }
+
+    .auth-btn {
+      padding: 0.6rem 1.5rem;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .login-btn {
+      background: white;
+      color: #ff6347;
+      border: 2px solid white;
+    }
+
+    .login-btn:hover {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .signup-btn {
+      background: white;
+      color: #ff6347;
+    }
+
+    .signup-btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-2px);
+    }
+
+    .user-info { display: flex; align-items: center; gap: 1rem; color: white; font-weight: 600; }
+
+    .logout-btn {
+      padding: 0.6rem 1.5rem;
+      background: white;
+      color: #ff6347;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .logout-btn:hover { background: rgba(255,255,255,0.9); transform: translateY(-2px); }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover no-repeat;
+      color: white;
+      animation: fadeBg 15s infinite alternate;
+    }
+
+    .hero h2 { font-size: 2rem; }
+
+    .hero button {
+      padding: 12px 25px;
+      background: #ff6600;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .hero button:hover { transform: scale(1.1); background: #ff8533; }
+
+    /* ================= MENU SECTION ================= */
+    .menu { text-align: center; padding: 40px 20px; }
+
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      justify-content: center;
+    }
+
+    .item {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .item:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+    .item img { width: 100%; border-radius: 10px; margin-bottom: 10px; }
+
+    .item button {
+      background: #ff6600;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin: 2px;
+    }
+
+    .item button:hover { background: #ff8533; }
+
+    /* ================= CART SECTION ================= */
+    .cart {
+      text-align: center;
+      padding: 40px 20px;
+      background: #fff3e0;
+      border-top: 2px solid #ff6600;
+    }
+
+    .cart ul { list-style: none; padding: 0; }
+
+    .cart li {
+      margin: 10px 0;
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 90%;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: slideUp 0.5s ease;
+    }
+
+    .cart li button {
+      margin-left: 10px;
+      background: #ff6600;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .cart li button:hover { background: #cc5200; }
+
+    .order-btn {
+      background: #008000;
+      padding: 10px 20px;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+      color: white;
+      font-weight: bold;
+      border: none;
+    }
+
+    .order-btn:hover { transform: scale(1.05); background: #006400; }
+
+    /* ================= MODAL & POPUP ================= */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.7);
+      padding-top: 50px;
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 5% auto;
+      padding: 30px;
+      border: 1px solid #888;
+      width: 80%;
+      max-width: 450px;
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    .close-btn {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close-btn:hover, .close-btn:focus { color: #ff6600; text-decoration: none; }
+
+    .modal-switcher {
+      text-align: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    .modal-switcher button {
+      background: none;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: #666;
+      transition: all 0.3s;
+    }
+
+    .modal-switcher button.active {
+      color: #ff6600;
+      border-bottom: 3px solid #ff6600;
+      font-weight: bold;
+    }
+
+    .form-container.hidden { display: none; }
+
+    .modal-content input[type="text"], .modal-content input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    .modal-content button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background: #ff6600;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+
+    .modal-content button[type="submit"]:hover { background: #ff8533; }
+
+    /* ================= POPUP ================= */
+    .popup-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 25px 35px;
+      border-radius: 15px;
+      border: 3px solid black;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+      z-index: 10000;
+      display: none;
+      text-align: center;
+      width: 300px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .popup-btn {
+      background: #ff6600;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    #popup-text { font-size: 1rem; margin-bottom: 15px; }
+
+    .popup-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 9000;
+      display: none;
+    }
+
+    /* ================= FOOTER ================= */
+    footer { background: #ff6600; color: white; text-align: center; padding: 15px; }
+
+    /* ================= ANIMATIONS ================= */
+    .fade-in { opacity: 0; animation: fadeIn 1.2s forwards; }
+    .slide-up { opacity: 0; transform: translateY(20px); animation: slideUp 1s forwards 0.5s; }
+    .pulse { animation: pulse 1.5s infinite; }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+    @keyframes fadeBg { from { filter: brightness(1); } to { filter: brightness(0.7); } }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      header { flex-direction: column; padding: 1rem; }
+      nav { flex-wrap: wrap; justify-content: center; margin: 0.5rem 0; }
+      #auth-links-container { margin-left: 0; margin-top: 0.5rem; }
+      .hero { padding: 40px 10px; }
+      .hero h2 { font-size: 1.6rem; }
+      .menu-items { grid-template-columns: 1fr; }
+      .cart li { flex-direction: column; align-items: flex-start; }
+      .cart li button { margin-top: 5px; margin-left: 0; }
+    }
+/* HISTORY SECTION STYLING */
+.history {
+  text-align: center;           /* Center all text inside the section */
+  padding: 2rem;
 }
 
-header {
-  background: linear-gradient(90deg, #ff6600, #ff8533);
-  color: white;
-  padding: 15px;
-  text-align: center;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 0 10px;
-  font-weight: 500;
-  transition: color 0.3s ease;
-}
-
-nav a:hover {
-  color: #ffe0b3;
-}
-
-/* --- Navigation Dynamic Elements --- */
-.welcome-text {
-  color: #ffe0b3;
-  margin: 0 10px;
-  font-weight: 600;
-  padding: 5px 10px;
-  border: 1px solid #ffe0b3;
-  border-radius: 5px;
-  display: inline-block;
-}
-
-#auth-links-container a {
-  margin: 0 10px;
-}
-
-/* HERO SECTION */
-.hero {
-  text-align: center;
-  padding: 60px 20px;
-  background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover no-repeat;
-  color: white;
-  animation: fadeBg 15s infinite alternate;
-}
-
-.hero h2 {
+.history h2 {
   font-size: 2rem;
+  margin-bottom: 1rem;
 }
 
-.hero button {
-  padding: 12px 25px;
-  background: #ff6600;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  cursor: pointer;
+#history-container {
+  margin: 1rem auto;
+  max-width: 600px;
+}
+
+#history-empty {
+  font-style: italic;
+  color: #555;
+}
+
+.history button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
   font-size: 1rem;
-  transition: all 0.3s ease;
-}
-
-.hero button:hover {
-  transform: scale(1.1);
-  background: #ff8533;
-}
-
-/* MENU SECTION */
-.menu {
-  text-align: center;
-  padding: 40px 20px;
-}
-
-.menu-items {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 25px;
-  justify-content: center;
-}
-
-.item {
-  background: white;
-  padding: 20px;
-  border-radius: 15px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.item:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-}
-
-.item img {
-  width: 100%;
-  border-radius: 10px;
-  margin-bottom: 10px;
-}
-
-.item button {
-  background: #ff6600;
-  color: white;
-  border: none;
-  padding: 8px 12px;
-  border-radius: 5px;
   cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  background-color: #ff6347;
+  color: white;
   transition: background 0.3s;
-  margin: 2px;
 }
 
-.item button:hover {
-  background: #ff8533;
-}
-
-/* CART SECTION */
-.cart {
-  text-align: center;
-  padding: 40px 20px;
-  background: #fff3e0;
-  border-top: 2px solid #ff6600;
-}
-
-.cart ul {
-  list-style: none;
-  padding: 0;
-}
-
-.cart li {
-  margin: 10px 0;
-  background: white;
-  padding: 10px;
-  border-radius: 8px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 90%;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
-  animation: slideUp 0.5s ease;
-}
-
-.cart li button {
-  margin-left: 10px;
-  background: #ff6600;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  padding: 5px 10px;
-  cursor: pointer;
-  font-size: 0.8rem;
-}
-
-.cart li button:hover {
-    background: #cc5200;
-}
-
-.order-btn {
-  background: #008000;
-  padding: 10px 20px;
-  border-radius: 10px;
-  transition: transform 0.3s ease;
-  color: white;
-  font-weight: bold;
-  border: none;
-}
-
-.order-btn:hover {
-  transform: scale(1.05);
-  background: #006400;
-}
-
-/* ==================================== */
-/* === NEW MODAL/POPUP STYLES === */
-/* ==================================== */
-
-/* The Modal (the background) */
-.modal {
-  display: none; /* Hidden by default by JS */
-  position: fixed; /* Stay in place */
-  z-index: 100; /* Sit on top of everything */
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: rgba(0, 0, 0, 0.7); /* Black w/ opacity */
-  padding-top: 50px;
-}
-
-/* Modal Content/Box */
-.modal-content {
-  background-color: #fefefe;
-  margin: 5% auto; 
-  padding: 30px;
-  border: 1px solid #888;
-  width: 80%;
-  max-width: 450px;
-  border-radius: 10px;
-  position: relative;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-}
-
-/* The Close Button */
-.close-btn {
-  color: #aaa;
-  float: right;
-  font-size: 28px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.close-btn:hover,
-.close-btn:focus {
-  color: #ff6600;
-  text-decoration: none;
-}
-
-/* Form Switcher (Tabs) */
-.modal-switcher {
-    text-align: center;
-    margin-bottom: 20px;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 10px;
-}
-
-.modal-switcher button {
-    background: none;
-    border: none;
-    padding: 10px 20px;
-    font-size: 1.1rem;
-    cursor: pointer;
-    color: #666;
-    transition: all 0.3s;
-}
-
-.modal-switcher button.active {
-    color: #ff6600;
-    border-bottom: 3px solid #ff6600;
-    font-weight: bold;
-}
-
-/* Form Visibility */
-.form-container.hidden {
-    display: none;
-}
-
-/* Styling the inputs and buttons inside the modal */
-.modal-content input[type="text"],
-.modal-content input[type="password"] {
-    width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    box-sizing: border-box;
-}
-
-.modal-content button[type="submit"] {
-    width: 100%;
-    padding: 12px;
-    background: #ff6600;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 15px;
-    font-size: 1rem;
-    transition: background 0.3s;
-}
-
-.modal-content button[type="submit"]:hover {
-    background: #ff8533;
+.history button:hover {
+  background-color: #e5533c;
 }
 
 
-/* FOOTER */
-footer {
-  background: #ff6600;
-  color: white;
-  text-align: center;
-  padding: 15px;
-}
-
-/* ANIMATIONS */
-/* (Keeping all original animation styles) */
-.fade-in { opacity: 0; animation: fadeIn 1.2s forwards; }
-.slide-up { opacity: 0; transform: translateY(20px); animation: slideUp 1s forwards 0.5s; }
-.pulse { animation: pulse 1.5s infinite; }
-
-@keyframes fadeIn { to { opacity: 1; } }
-@keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
-@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
-@keyframes fadeBg { from { filter: brightness(1); } to { filter: brightness(0.7); } }
-
-/* RESPONSIVE DESIGN */
-@media (max-width: 768px) {
-  nav a, .welcome-text { display: block; margin: 8px 0; }
-  .hero { padding: 40px 10px; }
-  .hero h2 { font-size: 1.6rem; }
-  .menu-items { grid-template-columns: 1fr; }
-  .cart li { flex-direction: column; align-items: flex-start; }
-  .cart li button { margin-top: 5px; margin-left: 0; }
-}
+  </style>
+</head>
+<body>
+  <!-- Header, Hero, Menu, Cart, Popup HTML goes here -->
+</body>
+</html>
